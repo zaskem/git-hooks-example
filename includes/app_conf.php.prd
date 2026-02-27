@@ -1,0 +1,4 @@
+<?php
+  $appHost = 'https://prod.hostname.tld';
+  $some_app_value = 'prod';
+?>

@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# THIS FILE SHOULD BE MOVED TO THE .git/hooks DIRECTORY AND HAVE .sample REMOVED FROM ITS NAME
+
+repodir=$(pwd)
+printf '\nRunning post-checkout hook...\n'
+# Get the current branch name 
+branch_name=$(git branch | grep "*" | sed "s/\* //")
+
+# Are we on "prod"?
+if  [[ $branch_name = "prod" ]]; then
+	printf '\n  ==> Refreshing PRODUCTION code environment files:\n'
+	$repodir/z_deployscripts/stageConfigFilesByEnv.sh prd
+fi
+# Are we on "dev"?
+if [[ $branch_name = "dev" ]]; then
+	printf '\n  ==> Refreshing DEVELOPMENT code environment files:\n'
+	$repodir/z_deployscripts/stageConfigFilesByEnv.sh dev
+fi
+printf '\nPost-checkout hook complete.\n\n'

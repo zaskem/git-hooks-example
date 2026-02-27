@@ -1,0 +1,6 @@
+<div id='localBrand'>
+	<a href='/'><?php print $brandName; ?></a>
+</div>
+<div class='alert'>
+	<h3>DEV AND TEST SITE - CHANGES WILL NOT BE REFLECTED IN PRODUCTION</h3>
+</div>

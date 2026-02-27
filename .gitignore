@@ -1,0 +1,3 @@
+# Ignore files dynamically moved between branches
+includes/app_conf.php
+includes/header.php
